@@ -14,10 +14,12 @@ export function AppHeader() {
           aria-label={t('brand')}
           className="flex items-center gap-2.5 rounded-xl outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-accent text-accent-fg">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-fg">
             <PackageIcon width={20} height={20} />
           </span>
-          <span className="text-sm font-semibold tracking-tight sm:text-base">{t('brand')}</span>
+          <span className="hidden text-sm font-semibold tracking-tight min-[380px]:inline sm:text-base">
+            {t('brand')}
+          </span>
         </Link>
         <div className="flex items-center gap-2">
           <LocaleToggle />
