@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://plazma-online-crm.betenya.dev/sitemap.xml
