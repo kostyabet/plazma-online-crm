@@ -1,0 +1,28 @@
+# deps
+node_modules/
+.pnpm-store/
+
+# builds
+dist/
+build/
+*.tsbuildinfo
+
+# env
+.env
+.env.*
+!.env.example
+
+# prisma
+apps/api/prisma/*.db
+
+# test / tooling
+coverage/
+playwright-report/
+test-results/
+.playwright/
+
+# editor / os
+.DS_Store
+.idea/
+.vscode/
+*.log
