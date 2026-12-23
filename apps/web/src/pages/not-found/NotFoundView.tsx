@@ -13,7 +13,7 @@ export function NotFoundView() {
         <h1 className="text-xl font-semibold">{t('notFound.title')}</h1>
         <p className="mt-1 max-w-sm text-sm text-muted">{t('notFound.text')}</p>
       </div>
-      <Link to="/orders/853933">
+      <Link to="/orders">
         <Button variant="secondary">{t('notFound.back')}</Button>
       </Link>
     </Card>

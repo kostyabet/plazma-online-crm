@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { LOCALE_STORAGE_KEY, SUPPORTED_LOCALES } from '@/shared/i18n/i18n';
-import { cn } from '@/shared/lib/cn';
+import { SegmentedControl, type SegmentOption } from '@/shared/ui';
 
 export function LocaleToggle() {
   const { i18n, t } = useTranslation();
@@ -11,28 +11,22 @@ export function LocaleToggle() {
     document.documentElement.lang = lng;
   };
 
+  const supported: readonly string[] = SUPPORTED_LOCALES;
+  const current = supported.includes(i18n.language) ? i18n.language : (supported[0] ?? 'ru');
+
+  const options: SegmentOption<string>[] = SUPPORTED_LOCALES.map((lng) => ({
+    value: lng,
+    label: lng.toUpperCase(),
+    content: <span className="uppercase">{lng}</span>,
+  }));
+
   return (
-    <div
-      role="group"
-      aria-label={t('header.language')}
-      className="inline-flex items-center gap-0.5 rounded-full border border-border bg-surface p-0.5"
-    >
-      {SUPPORTED_LOCALES.map((lng) => (
-        <button
-          key={lng}
-          type="button"
-          aria-pressed={i18n.language === lng}
-          onClick={() => change(lng)}
-          className={cn(
-            'h-9 rounded-full px-3 text-xs font-semibold uppercase transition-colors',
-            i18n.language === lng
-              ? 'bg-accent text-accent-fg'
-              : 'text-muted hover:bg-surface-2 hover:text-fg',
-          )}
-        >
-          {lng}
-        </button>
-      ))}
-    </div>
+    <SegmentedControl
+      ariaLabel={t('header.language')}
+      options={options}
+      value={current}
+      onChange={change}
+      itemClassName="w-10"
+    />
   );
 }

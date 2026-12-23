@@ -1,5 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional } from 'class-validator';
+import { IsBoolean, IsEnum, IsOptional } from 'class-validator';
 import { PaymentStatus, ProcessingStatus } from '@prisma/client';
 
 /**
@@ -22,4 +22,14 @@ export class UpdateStatusDto {
   @IsOptional()
   @IsEnum(PaymentStatus)
   paymentStatus?: PaymentStatus;
+
+  @ApiPropertyOptional({
+    description:
+      'Demo-режим: пропустить валидацию допустимости перехода статуса обработки. ' +
+      'Позволяет панели демо выставить любой статус без 400.',
+    default: false,
+  })
+  @IsOptional()
+  @IsBoolean()
+  force?: boolean;
 }

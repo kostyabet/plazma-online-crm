@@ -1,11 +1,15 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Order, OrderItem } from '@plazma/shared';
 import { Badge, Card, CardHeader, CardTitle } from '@/shared/ui';
 import { useFormat } from '@/shared/i18n/useFormat';
 import { cn } from '@/shared/lib/cn';
+import { ItemDetailDialog } from './ItemDetailDialog';
 
 export function ItemsSection({ order }: { order: Order }) {
   const { t } = useTranslation();
+  const [selected, setSelected] = useState<OrderItem | null>(null);
+
   return (
     <Card>
       <CardHeader className="flex flex-col gap-1 pb-4 sm:flex-row sm:items-center sm:justify-between">
@@ -32,7 +36,12 @@ export function ItemsSection({ order }: { order: Order }) {
           </thead>
           <tbody>
             {order.items.map((item) => (
-              <ItemRow key={item.id} item={item} currency={order.currency} />
+              <ItemRow
+                key={item.id}
+                item={item}
+                currency={order.currency}
+                onClick={() => setSelected(item)}
+              />
             ))}
           </tbody>
         </table>
@@ -41,33 +50,61 @@ export function ItemsSection({ order }: { order: Order }) {
       {/* Мобайл: карточки */}
       <div className="flex flex-col gap-3 p-4 pt-0 md:hidden">
         {order.items.map((item) => (
-          <ItemCard key={item.id} item={item} currency={order.currency} />
+          <ItemCard
+            key={item.id}
+            item={item}
+            currency={order.currency}
+            onClick={() => setSelected(item)}
+          />
         ))}
       </div>
+
+      <ItemDetailDialog
+        item={selected}
+        currency={order.currency}
+        onClose={() => setSelected(null)}
+      />
     </Card>
   );
 }
 
 /** Строка таблицы (десктоп). */
-function ItemRow({ item, currency }: { item: OrderItem; currency: string }) {
+function ItemRow({
+  item,
+  currency,
+  onClick,
+}: {
+  item: OrderItem;
+  currency: string;
+  onClick: () => void;
+}) {
   const { t } = useTranslation();
   const { money } = useFormat();
   const pending = item.status === 'pending';
 
   return (
     <tr
+      onClick={onClick}
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick();
+        }
+      }}
       className={cn(
-        'align-top',
+        'group cursor-pointer align-top',
         pending
           ? '[&>td]:border-dashed [&>td]:border-warning/40 [&>td]:bg-warning/[0.06]'
           : '[&>td]:bg-surface-2/40',
-        '[&>td]:border-y [&>td:first-child]:rounded-l-2xl [&>td:first-child]:border-l [&>td:last-child]:rounded-r-2xl [&>td:last-child]:border-r [&>td]:border-transparent',
+        '[&>td]:border-y [&>td]:border-transparent [&>td:first-child]:rounded-l-2xl [&>td:first-child]:border-l [&>td:last-child]:rounded-r-2xl [&>td:last-child]:border-r',
+        'transition-colors hover:[&>td]:border-accent/40',
       )}
     >
       <td className="px-3 py-3 text-xs text-muted">{item.position}</td>
       <td className="px-3 py-3">
         <div className="max-w-md">
-          <p className="font-medium text-balance">{item.clientName}</p>
+          <p className="text-balance font-medium">{item.clientName}</p>
           <div className="mt-1.5">
             {pending ? (
               <Badge tone="warning" dot>
@@ -117,18 +154,28 @@ function ItemRow({ item, currency }: { item: OrderItem; currency: string }) {
 }
 
 /** Карточка позиции (мобайл). */
-function ItemCard({ item, currency }: { item: OrderItem; currency: string }) {
+function ItemCard({
+  item,
+  currency,
+  onClick,
+}: {
+  item: OrderItem;
+  currency: string;
+  onClick: () => void;
+}) {
   const { t } = useTranslation();
   const { money } = useFormat();
   const pending = item.status === 'pending';
 
   return (
-    <div
+    <button
+      type="button"
+      onClick={onClick}
       className={cn(
-        'rounded-2xl border p-4',
+        'w-full rounded-2xl border p-4 text-left transition-colors',
         pending
           ? 'border-dashed border-warning/40 bg-warning/[0.06]'
-          : 'border-border bg-surface-2/40',
+          : 'border-border bg-surface-2/40 hover:border-accent/40',
       )}
     >
       <div className="flex items-start justify-between gap-3">
@@ -136,7 +183,7 @@ function ItemCard({ item, currency }: { item: OrderItem; currency: string }) {
           <p className="text-xs text-muted">
             {t('items.position')} {item.position}
           </p>
-          <p className="mt-0.5 font-medium text-balance">{item.clientName}</p>
+          <p className="mt-0.5 text-balance font-medium">{item.clientName}</p>
         </div>
         <span className="shrink-0 whitespace-nowrap text-right text-sm font-semibold tabular-nums">
           {item.quantity} {item.unit}
@@ -162,7 +209,6 @@ function ItemCard({ item, currency }: { item: OrderItem; currency: string }) {
             </span>
           </p>
         )}
-        {pending && <p className="mt-1.5 text-xs text-muted">{t('pending.explain')}</p>}
       </div>
 
       <div className="mt-3 flex items-end justify-between">
@@ -173,11 +219,6 @@ function ItemCard({ item, currency }: { item: OrderItem; currency: string }) {
               ? t('pending.priceTbd')
               : money(item.unitPriceKopecks, currency)}
           </p>
-          {item.shippingEta && (
-            <p className="mt-0.5">
-              {t('items.shipping')}: {item.shippingEta}
-            </p>
-          )}
         </div>
         <div className="text-right">
           {pending || item.lineTotalKopecks == null ? (
@@ -189,6 +230,6 @@ function ItemCard({ item, currency }: { item: OrderItem; currency: string }) {
           )}
         </div>
       </div>
-    </div>
+    </button>
   );
 }

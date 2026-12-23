@@ -7,12 +7,35 @@
     "trainingData": "Training data",
     "trainingInvoice": "Training invoice, not for payment",
     "updated": "Updated",
-    "pcs": "pcs"
+    "pcs": "pcs",
+    "cancel": "Cancel",
+    "delete": "Delete"
+  },
+  "orders": {
+    "title": "Orders",
+    "subtitle": "Buyer's orders. Open any to see the details.",
+    "add": "New order",
+    "allOrders": "All orders",
+    "empty": "No orders yet. Create the first one.",
+    "deleteTitle": "Delete order?",
+    "deleteConfirm": "Order #{{number}} will be permanently deleted."
+  },
+  "create": {
+    "title": "New order",
+    "payerName": "Payer name",
+    "payerRequired": "Please enter the payer name.",
+    "items": "Order items",
+    "addItem": "Add item",
+    "itemName": "Item name",
+    "unit": "Unit",
+    "itemsHint": "Items are created as “awaiting match” — a manager will source products and prices.",
+    "submit": "Create",
+    "submitting": "Creating…"
   },
   "notFound": {
     "title": "Order not found",
     "text": "Check the link or order number. The order may have been removed.",
-    "back": "Go to demo order"
+    "back": "Back to orders"
   },
   "header": {
     "theme": "Theme",
@@ -74,7 +97,9 @@
     "lineTotal": "Total",
     "shipping": "Shipping ETA",
     "sku": "SKU",
-    "position": "#"
+    "position": "#",
+    "detailTitle": "Order item",
+    "noPhoto": "Product photo coming later"
   },
   "pending": {
     "badge": "Awaiting match",
@@ -100,7 +125,9 @@
   },
   "timeline": {
     "title": "Order history",
-    "empty": "No events yet."
+    "empty": "No events yet.",
+    "showAll": "Show full history ({{count}})",
+    "fullTitle": "Order history"
   },
   "notifications": {
     "title": "Notifications",
@@ -117,7 +144,8 @@
     "payment": "Payment",
     "collapse": "Collapse",
     "expand": "Open demo panel",
-    "updating": "Updating…"
+    "updating": "Updating…",
+    "openOrderHint": "Open any order to switch its statuses here."
   },
   "note": {
     "title": "Order note"

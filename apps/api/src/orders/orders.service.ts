@@ -3,6 +3,7 @@ import { PaymentStatus, ProcessingStatus } from '@prisma/client';
 import { canTransition, type Order, type OrderSummary } from '@plazma/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { UpdateStatusDto } from './dto/update-status.dto';
+import { CreateOrderDto } from './dto/create-order.dto';
 import { toOrderDto, toOrderSummary, type OrderWithRelations } from './orders.mapper';
 
 const INCLUDE_RELATIONS = {
@@ -56,6 +57,73 @@ export class OrdersService {
     return toOrderDto(await this.getEntityByNumber(number));
   }
 
+  /** Генерирует уникальный 6-значный номер заявки, не совпадающий с существующими. */
+  private async generateUniqueNumber(): Promise<string> {
+    for (let attempt = 0; attempt < 50; attempt += 1) {
+      const candidate = String(Math.floor(100000 + Math.random() * 900000));
+      const existing = await this.prisma.order.findUnique({ where: { number: candidate } });
+      if (!existing) {
+        return candidate;
+      }
+    }
+    throw new BadRequestException('Не удалось сгенерировать уникальный номер заявки');
+  }
+
+  /**
+   * Создаёт заявку с плательщиком, позициями (как pending без поставщика/цены)
+   * и начальным событием таймлайна. Возвращает полный DTO.
+   */
+  async create(dto: CreateOrderDto): Promise<Order> {
+    const number = dto.number ?? (await this.generateUniqueNumber());
+
+    const existing = await this.prisma.order.findUnique({ where: { number } });
+    if (existing) {
+      throw new BadRequestException(`Заявка №${number} уже существует`);
+    }
+
+    const payer = dto.payer;
+    const items = dto.items ?? [];
+
+    await this.prisma.order.create({
+      data: {
+        number,
+        currency: 'RUB',
+        processingStatus: dto.processingStatus ?? ProcessingStatus.received,
+        paymentStatus: dto.paymentStatus ?? PaymentStatus.unpaid,
+        payer: {
+          create: {
+            name: payer.name,
+            inn: payer.inn ?? '0000000000',
+            kpp: payer.kpp ?? '000000000',
+            address: payer.address ?? '—',
+            email: payer.email ?? '—',
+            isFictional: true,
+          },
+        },
+        items: {
+          create: items.map((item, index) => ({
+            position: index + 1,
+            clientName: item.clientName,
+            quantity: item.quantity,
+            unit: item.unit ?? 'шт.',
+            status: 'pending' as const,
+          })),
+        },
+        events: {
+          create: [{ type: 'created', title: 'Заявка создана' }],
+        },
+      },
+    });
+
+    return this.findOne(number);
+  }
+
+  /** Удаляет заявку по номеру (каскадно). 404, если не найдена. */
+  async remove(number: string): Promise<void> {
+    await this.getEntityByNumber(number);
+    await this.prisma.order.delete({ where: { number } });
+  }
+
   /**
    * Demo-эндпоинт смены статуса. Проверяет допустимость перехода статуса
    * обработки, логирует событие в таймлайн и возвращает обновлённую заявку.
@@ -68,6 +136,7 @@ export class OrdersService {
     }
 
     if (
+      !dto.force &&
       dto.processingStatus &&
       dto.processingStatus !== order.processingStatus &&
       !canTransition(order.processingStatus, dto.processingStatus)

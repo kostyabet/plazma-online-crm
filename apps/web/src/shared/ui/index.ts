@@ -4,4 +4,7 @@ export { IconButton } from './IconButton';
 export { Badge, type BadgeTone } from './Badge';
 export { Skeleton } from './Skeleton';
 export { Tooltip } from './Tooltip';
+export { Dialog } from './Dialog';
+export { Drawer } from './Drawer';
+export { SegmentedControl, type SegmentOption } from './SegmentedControl';
 export * from './icons';

@@ -30,5 +30,10 @@ export async function http<T>(path: string, init?: RequestInit): Promise<T> {
     throw new HttpError(res.status, message);
   }
 
+  // 204 / пустое тело (например, DELETE) — возвращаем undefined.
+  if (res.status === 204 || res.headers.get('content-length') === '0') {
+    return undefined as T;
+  }
+
   return (await res.json()) as T;
 }
