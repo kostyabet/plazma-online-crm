@@ -90,6 +90,11 @@ describe('Orders CRUD (e2e)', () => {
     it('несуществующий номер → 404', async () => {
       await request(app.getHttpServer()).delete('/api/orders/NOPE000').expect(404);
     });
+
+    it('seed-заявку удалить нельзя → 403, и она остаётся на месте', async () => {
+      await request(app.getHttpServer()).delete('/api/orders/853933').expect(403);
+      await request(app.getHttpServer()).get('/api/orders/853933').expect(200);
+    });
   });
 
   describe('PATCH force', () => {

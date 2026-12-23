@@ -22,9 +22,19 @@ test.describe('Кабинет покупателя — заявка 853933', () 
     await expect(btn).toBeEnabled();
   });
 
-  test('демо-переключатель статуса меняет интерфейс', async ({ page }) => {
+  test('показывает блок «что делать дальше»', async ({ page }) => {
     await page.goto(`/orders/${ORDER}`);
-    // Переводим в «Готово к оплате» через демо-панель
+    const cta = page.getByTestId('order-cta');
+    await expect(cta).toBeVisible();
+    // Заявка 853933 в статусе offer_ready → подсказка про готовое предложение
+    await expect(cta).toContainText(/Предложение/i);
+  });
+
+  test('демо-панель меняет статус заявки', async ({ page }) => {
+    await page.goto(`/orders/${ORDER}`);
+    // Сначала открываем демо-панель (боковую), контролы статуса внутри неё
+    await page.getByRole('button', { name: 'Открыть демо-панель' }).click();
+    // Переводим в «Готово к оплате»
     await page.getByRole('button', { name: 'Готово к оплате', exact: true }).click();
     // Статус-бейдж обработки обновился (ждём ответ PATCH и ре-рендер)
     await expect(page.getByTestId('processing-status')).toHaveText('Готово к оплате');

@@ -42,6 +42,7 @@ export function toOrderDto(order: OrderWithRelations): Order {
     processingStatus: order.processingStatus,
     paymentStatus: order.paymentStatus,
     currency: order.currency,
+    isSeed: order.isSeed,
     note: order.note,
     createdAt: order.createdAt.toISOString(),
     updatedAt: order.updatedAt.toISOString(),
@@ -101,5 +102,6 @@ export function toOrderSummary(order: OrderWithRelations): OrderSummary {
     pricedCount: totals.pricedCount,
     totalCount: totals.totalCount,
     currency: order.currency,
+    isSeed: order.isSeed,
   };
 }
