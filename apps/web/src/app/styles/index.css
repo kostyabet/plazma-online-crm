@@ -85,6 +85,26 @@
   }
 }
 
+@layer components {
+  /* Ховер строки таблицы позиций — подсвечивается ВСЯ строка при наведении на любую ячейку. */
+  .row-matched > td,
+  .row-pending > td {
+    transition: background-color 0.15s ease;
+  }
+  .row-matched > td {
+    background-color: rgb(var(--surface-2) / 0.4);
+  }
+  .row-matched:hover > td {
+    background-color: rgb(var(--surface-2));
+  }
+  .row-pending > td {
+    background-color: rgb(var(--warning) / 0.06);
+  }
+  .row-pending:hover > td {
+    background-color: rgb(var(--warning) / 0.14);
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
