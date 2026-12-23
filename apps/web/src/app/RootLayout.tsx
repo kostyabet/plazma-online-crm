@@ -12,7 +12,7 @@ export function RootLayout() {
   return (
     <div className="min-h-full">
       <AppHeader />
-      <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+      <main className="mx-auto w-full max-w-7xl overflow-x-clip px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
         <Outlet />
       </main>
 

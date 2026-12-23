@@ -1,12 +1,24 @@
 import { useTranslation } from 'react-i18next';
 import type { Order } from '@plazma/shared';
+import { requiresBuyerAction } from '@plazma/shared';
 import { PaymentBadge, StatusBadge } from '@/entities/order';
-import { Badge, Card } from '@/shared/ui';
+import { Badge, Card, InfoIcon } from '@/shared/ui';
 import { useFormat } from '@/shared/i18n/useFormat';
+import { cn } from '@/shared/lib/cn';
+
+/** Подбирает ключ CTA «что делать дальше» под текущее состояние заявки. */
+function ctaKey(order: Order): string {
+  if (order.processingStatus === 'awaiting_clarification') return 'cta.awaiting_clarification';
+  if (order.processingStatus === 'ready_to_pay') {
+    return order.paymentStatus === 'paid' ? 'cta.ready_to_pay_paid' : 'cta.ready_to_pay';
+  }
+  return `cta.${order.processingStatus}`;
+}
 
 export function OrderHeader({ order }: { order: Order }) {
   const { t } = useTranslation();
   const { date } = useFormat();
+  const needsAction = requiresBuyerAction(order.processingStatus, order.paymentStatus);
   const p = order.payer;
 
   return (
@@ -28,6 +40,22 @@ export function OrderHeader({ order }: { order: Order }) {
             <StatusBadge status={order.processingStatus} />
             <PaymentBadge status={order.paymentStatus} />
           </div>
+        </div>
+
+        {/* «Что делать дальше» — подсказка под текущее состояние заявки */}
+        <div
+          data-testid="order-cta"
+          className={cn(
+            'mt-5 flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-sm',
+            needsAction ? 'border-warning/40 bg-warning/10' : 'border-border bg-surface-2',
+          )}
+        >
+          <InfoIcon
+            width={18}
+            height={18}
+            className={cn('mt-0.5 shrink-0', needsAction ? 'text-warning' : 'text-muted')}
+          />
+          <p className="text-fg">{t(ctaKey(order))}</p>
         </div>
       </div>
 
