@@ -6,12 +6,7 @@ import type {
   OrderItem as PItem,
   Payer as PPayer,
 } from '@prisma/client';
-import {
-  computeTotals,
-  type Order,
-  type OrderItem,
-  type OrderSummary,
-} from '@plazma/shared';
+import { computeTotals, type Order, type OrderItem, type OrderSummary } from '@plazma/shared';
 
 export type OrderWithRelations = POrder & {
   payer: PPayer | null;

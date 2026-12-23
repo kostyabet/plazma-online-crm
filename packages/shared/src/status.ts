@@ -48,10 +48,7 @@ export function isInvoiceAvailable(status: ProcessingStatus): boolean {
 }
 
 /** Требуется ли действие покупателя прямо сейчас. */
-export function requiresBuyerAction(
-  processing: ProcessingStatus,
-  payment: PaymentStatus,
-): boolean {
+export function requiresBuyerAction(processing: ProcessingStatus, payment: PaymentStatus): boolean {
   if (processing === 'awaiting_clarification') return true;
   if (processing === 'ready_to_pay' && payment !== 'paid') return true;
   return false;
