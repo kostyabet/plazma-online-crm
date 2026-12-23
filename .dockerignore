@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/build
+**/coverage
+**/.git
+**/.github
+**/playwright-report
+**/test-results
+**/.playwright
+**/*.log
+**/.env
+**/.env.*
+!**/.env.example
+design.png
+**/.DS_Store
