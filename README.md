@@ -5,7 +5,8 @@
 PDF-счёт**. Прототип выполнен как полноценное приложение: React-фронтенд + NestJS-бэкенд с БД, упакованные
 в Docker.
 
-- **Демо:** `https://<ваш-домен>/orders/853933` — открывается по прямой HTTPS-ссылке без входа в аккаунт.
+- **Демо:** https://plazma-online-crm.betenya.dev/orders/853933 — открывается по прямой HTTPS-ссылке без входа в аккаунт.
+- **Документация API (Swagger):** https://plazma-online-crm.betenya.dev/api/docs
 - **Репозиторий:** `https://github.com/kostyabet/plazma-online-crm`
 
 > Все реквизиты, суммы и счёт — **учебные**, не предназначены для реальных платежей.
