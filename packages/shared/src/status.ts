@@ -1,4 +1,4 @@
-import type { PaymentStatus, ProcessingStatus } from './types.js';
+import type { PaymentStatus, ProcessingStatus } from './types';
 
 /** Основная линейная цепочка этапов обработки (для степпера и прогресса). */
 export const PROCESSING_FLOW: ProcessingStatus[] = [

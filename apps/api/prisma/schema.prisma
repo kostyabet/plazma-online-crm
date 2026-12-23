@@ -1,0 +1,124 @@
+// Prisma schema — хранилище заявок кабинета покупателя.
+// Деньги хранятся в копейках (Int) во избежание ошибок округления.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProcessingStatus {
+  received
+  sourcing
+  offer_ready
+  ready_to_pay
+  awaiting_clarification
+}
+
+enum PaymentStatus {
+  unpaid
+  partially_paid
+  paid
+}
+
+enum ItemStatus {
+  matched
+  pending
+}
+
+enum NotificationChannel {
+  email
+  sms
+}
+
+model Order {
+  id               Int              @id @default(autoincrement())
+  number           String           @unique
+  /// Токен для «прямой ссылки» без логина (demo-уровень доступа).
+  token            String           @unique @default(cuid())
+  processingStatus ProcessingStatus @default(received)
+  paymentStatus    PaymentStatus    @default(unpaid)
+  currency         String           @default("RUB")
+  note             String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  payer         Payer?
+  invoice       Invoice?
+  items         OrderItem[]
+  events        OrderEvent[]
+  notifications Notification[]
+}
+
+model Payer {
+  id         Int     @id @default(autoincrement())
+  name       String
+  inn        String
+  kpp        String
+  address    String
+  email      String
+  isFictional Boolean @default(true)
+  note       String?
+
+  order   Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId Int   @unique
+}
+
+model OrderItem {
+  id               Int        @id @default(autoincrement())
+  position         Int
+  clientName       String
+  supplierName     String?
+  supplierSku      String?
+  quantity         Int
+  unit             String
+  unitPriceKopecks Int?
+  lineTotalKopecks Int?
+  shippingEta      String?
+  status           ItemStatus @default(matched)
+
+  order   Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId Int
+
+  @@index([orderId])
+}
+
+model Invoice {
+  id        Int     @id @default(autoincrement())
+  number    String
+  filename  String
+  url       String
+  isTraining Boolean @default(true)
+  note      String?
+
+  order   Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId Int   @unique
+}
+
+model OrderEvent {
+  id        Int      @id @default(autoincrement())
+  type      String
+  title     String
+  createdAt DateTime @default(now())
+
+  order   Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId Int
+
+  @@index([orderId])
+}
+
+model Notification {
+  id      Int                 @id @default(autoincrement())
+  channel NotificationChannel
+  subject String
+  body    String
+  sentAt  DateTime            @default(now())
+
+  order   Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId Int
+
+  @@index([orderId])
+}
