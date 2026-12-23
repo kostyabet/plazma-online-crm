@@ -1,0 +1,33 @@
+name: Release
+
+# При пуше semver-тега vX.Y.Z создаёт GitHub Release с авто-сгенерированными
+# заметками (по merge-коммитам/PR с прошлого тега). Образы собираются отдельно
+# в workflow «Build & Push images».
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          generate_release_notes: true
+          body: |
+            Образы для деплоя (GHCR), тегированы версией `${{ github.ref_name }}`:
+
+            - `ghcr.io/${{ github.repository }}-api:${{ github.ref_name }}`
+            - `ghcr.io/${{ github.repository }}-web:${{ github.ref_name }}`
+
+            Dokploy подтягивает их по тегу. Полная инструкция — в README.
