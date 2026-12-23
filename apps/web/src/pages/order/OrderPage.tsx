@@ -44,7 +44,7 @@ export function OrderPage() {
         </Card>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid items-start gap-5 lg:grid-cols-2">
         <TotalsPanel order={order} />
         <InvoiceCard order={order} />
       </div>
