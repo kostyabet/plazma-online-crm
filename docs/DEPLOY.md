@@ -93,20 +93,30 @@ SEED_ON_START=true
 
 ---
 
-## 5. Домен уже в конфиге
+## 5. Домен и сертификат в Dokploy (UI)
 
-Домен прописан в `docker-compose.dokploy.yml` в labels сервиса `web`:
+Домен добавляется в интерфейсе Dokploy — так он сам пропишет Traefik-labels и выпустит сертификат под
+вашу конфигурацию (ничего не угадываем).
 
-```
-traefik.http.routers.plazma-web.rule=Host(`plazma-online-crm.betenya.dev`)
-```
+1. Откройте сервис **Compose** → вкладка **Domains** → **Add Domain**.
+2. Заполните:
+   - **Host:** `plazma-online-crm.betenya.dev`
+   - **Service Name:** `web` ← маршрутизируем на сервис web (nginx)
+   - **Container Port / Port:** `80`
+   - **Path:** `/`
+   - **HTTPS:** включить
+   - **Certificate / Provider:** **Let's Encrypt**
+3. **Save**. Dokploy допишет роутинг и запросит сертификат (нужно, чтобы DNS из шага 1 уже указывал на
+   сервер и порты 80/443 были открыты).
 
-Если домен другой — поменяйте его здесь (и в DNS). Отдельно в UI домен добавлять не нужно: Traefik
-подхватит labels автоматически.
+> В `docker-compose.dokploy.yml` специально **нет** routing-labels — чтобы не конфликтовать с тем, что
+> добавит UI. Сервис `web` уже подключён к сети `dokploy-network`, этого достаточно для маршрутизации.
 
-> Если предпочитаете кликать в UI: можно вместо labels воспользоваться вкладкой **Domains** сервиса
-> (Host = `plazma-online-crm.betenya.dev`, Service = `web`, Port = `80`, **HTTPS/Let's Encrypt** = on).
-> Тогда routing-labels из compose можно убрать, чтобы не дублировать.
+### Рядом другой проект на другом домене — не конфликтует
+
+Traefik маршрутизирует **по Host-заголовку**: запрос на `plazma-online-crm.betenya.dev` уходит в наш
+`web`, запрос на домен соседнего проекта — в его контейнер. Оба проекта делят порты 80/443 на сервере,
+но живут независимо, пока домены разные. Ничего перенастраивать у соседа не нужно.
 
 ---
 
