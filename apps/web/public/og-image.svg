@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0E0E10" />
+  <rect x="0" y="0" width="1200" height="8" fill="#C8F94C" />
+  <g transform="translate(96 150)">
+    <rect width="104" height="104" rx="26" fill="#C8F94C" />
+    <g transform="translate(24 24)" fill="none" stroke="#0E0E10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 7 9.3 16.3v23.4L28 49l18.7-9.3V16.3L28 7Z" />
+      <path d="m9.3 16.3 18.7 9.4 18.7-9.4M28 25.7V49" />
+    </g>
+  </g>
+  <text x="96" y="340" fill="#F5F5F4" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700">Кабинет покупателя</text>
+  <text x="96" y="410" fill="#A1A1AA" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400">Статус заявки · подобранные позиции · PDF-счёт</text>
+  <g transform="translate(96 470)">
+    <rect width="300" height="56" rx="28" fill="#C8F94C" />
+    <text x="150" y="37" fill="#0E0E10" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700">131 786 ₽</text>
+  </g>
+</svg>
