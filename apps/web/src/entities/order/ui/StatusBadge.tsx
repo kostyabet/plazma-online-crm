@@ -19,7 +19,7 @@ export function StatusBadge({
 }) {
   const { t } = useTranslation();
   return (
-    <Badge tone={TONE[status]} dot className={className}>
+    <Badge tone={TONE[status]} dot className={className} data-testid="processing-status">
       {t(`processing.${status}`)}
     </Badge>
   );

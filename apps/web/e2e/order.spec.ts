@@ -26,8 +26,8 @@ test.describe('Кабинет покупателя — заявка 853933', () 
     await page.goto(`/orders/${ORDER}`);
     // Переводим в «Готово к оплате» через демо-панель
     await page.getByRole('button', { name: 'Готово к оплате', exact: true }).click();
-    // Статус-бейдж обновился
-    await expect(page.getByText('Готово к оплате').first()).toBeVisible();
+    // Статус-бейдж обработки обновился (ждём ответ PATCH и ре-рендер)
+    await expect(page.getByTestId('processing-status')).toHaveText('Готово к оплате');
   });
 
   test('переключение темы и языка', async ({ page }) => {
