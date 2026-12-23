@@ -123,39 +123,43 @@ export function CreateOrderDialog({ open, onClose }: { open: boolean; onClose: (
               {t('create.addItem')}
             </button>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             {items.map((it, idx) => (
-              <div key={idx} className="flex items-end gap-2">
-                <div className="min-w-0 flex-1">
-                  <input
-                    value={it.clientName}
-                    onChange={(e) => setItem(idx, { clientName: e.target.value })}
-                    placeholder={t('create.itemName')}
-                    className={inputCls}
-                  />
+              <div key={idx} className="rounded-2xl border border-border bg-surface p-2.5">
+                <input
+                  value={it.clientName}
+                  onChange={(e) => setItem(idx, { clientName: e.target.value })}
+                  placeholder={t('create.itemName')}
+                  className={inputCls}
+                />
+                <div className="mt-2 flex items-center gap-2">
+                  <label className="flex items-center gap-1.5 text-xs text-muted">
+                    {t('items.qty')}
+                    <input
+                      value={it.quantity}
+                      onChange={(e) => setItem(idx, { quantity: e.target.value })}
+                      inputMode="numeric"
+                      className={cn(inputCls, 'w-16 text-center')}
+                    />
+                  </label>
+                  <label className="flex items-center gap-1.5 text-xs text-muted">
+                    {t('create.unit')}
+                    <input
+                      value={it.unit}
+                      onChange={(e) => setItem(idx, { unit: e.target.value })}
+                      className={cn(inputCls, 'w-16 text-center')}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setItems((p) => p.filter((_, i) => i !== idx))}
+                    disabled={items.length === 1}
+                    aria-label={t('common.delete')}
+                    className="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-danger disabled:opacity-30"
+                  >
+                    <TrashIcon width={16} height={16} />
+                  </button>
                 </div>
-                <input
-                  value={it.quantity}
-                  onChange={(e) => setItem(idx, { quantity: e.target.value })}
-                  inputMode="numeric"
-                  className={cn(inputCls, 'w-16 text-center')}
-                  aria-label={t('items.qty')}
-                />
-                <input
-                  value={it.unit}
-                  onChange={(e) => setItem(idx, { unit: e.target.value })}
-                  className={cn(inputCls, 'w-16 text-center')}
-                  aria-label={t('create.unit')}
-                />
-                <button
-                  type="button"
-                  onClick={() => setItems((p) => p.filter((_, i) => i !== idx))}
-                  disabled={items.length === 1}
-                  aria-label={t('common.delete')}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-danger disabled:opacity-30"
-                >
-                  <TrashIcon width={16} height={16} />
-                </button>
               </div>
             ))}
           </div>
@@ -169,7 +173,7 @@ export function CreateOrderDialog({ open, onClose }: { open: boolean; onClose: (
 }
 
 const inputCls =
-  'h-10 w-full rounded-xl border border-border bg-surface px-3 text-sm text-fg outline-none transition-colors focus-visible:border-accent';
+  'h-10 w-full rounded-xl border border-border bg-surface-2 px-3 text-sm text-fg outline-none transition-colors placeholder:text-muted focus-visible:border-accent';
 
 function Field({
   label,

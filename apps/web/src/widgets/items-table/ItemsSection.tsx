@@ -93,12 +93,11 @@ function ItemRow({
         }
       }}
       className={cn(
-        'group cursor-pointer align-top',
+        'group cursor-pointer align-top [&>td]:transition-colors',
         pending
-          ? '[&>td]:border-dashed [&>td]:border-warning/40 [&>td]:bg-warning/[0.06]'
-          : '[&>td]:bg-surface-2/40',
+          ? '[&>td]:border-dashed [&>td]:border-warning/40 [&>td]:bg-warning/[0.06] hover:[&>td]:bg-warning/[0.14]'
+          : '[&>td]:bg-surface-2/40 hover:[&>td]:bg-surface-2',
         '[&>td]:border-y [&>td]:border-transparent [&>td:first-child]:rounded-l-2xl [&>td:first-child]:border-l [&>td:last-child]:rounded-r-2xl [&>td:last-child]:border-r',
-        'transition-colors hover:[&>td]:border-accent/40',
       )}
     >
       <td className="px-3 py-3 text-xs text-muted">{item.position}</td>
