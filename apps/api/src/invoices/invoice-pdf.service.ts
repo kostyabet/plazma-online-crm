@@ -98,28 +98,45 @@ export class InvoicePdfService {
     doc.text('Кол-во', cols.qty, headerY, { width: 54 });
     doc.text('Цена', cols.price, headerY, { width: 54 });
     doc.text('Сумма', cols.sum, headerY, { width: 60 });
-    doc.moveTo(left, headerY + 14).lineTo(right, headerY + 14).strokeColor('#E5E7EB').stroke();
+    doc
+      .moveTo(left, headerY + 14)
+      .lineTo(right, headerY + 14)
+      .strokeColor('#E5E7EB')
+      .stroke();
     doc.y = headerY + 20;
 
     doc.font(FONT).fontSize(9).fillColor(ACCENT);
     matched.forEach((item, idx) => {
       const rowY = doc.y;
       const name = item.supplierName ?? item.clientName;
-      doc.fillColor(MUTED).fontSize(8).text(`${idx + 1}`, cols.num, rowY + 1, { width: 22 });
-      doc.fillColor(ACCENT).fontSize(9).text(name, cols.name, rowY, {
-        width: cols.qty - cols.name - 8,
-      });
+      doc
+        .fillColor(MUTED)
+        .fontSize(8)
+        .text(`${idx + 1}`, cols.num, rowY + 1, { width: 22 });
+      doc
+        .fillColor(ACCENT)
+        .fontSize(9)
+        .text(name, cols.name, rowY, {
+          width: cols.qty - cols.name - 8,
+        });
       const nameBottom = doc.y;
-      doc.fillColor(MUTED).fontSize(8).text(`Ваша позиция: ${item.clientName}`, cols.name, doc.y + 1, {
-        width: cols.qty - cols.name - 8,
-      });
+      doc
+        .fillColor(MUTED)
+        .fontSize(8)
+        .text(`Ваша позиция: ${item.clientName}`, cols.name, doc.y + 1, {
+          width: cols.qty - cols.name - 8,
+        });
       const blockBottom = doc.y;
       doc.fillColor(ACCENT).fontSize(9);
       doc.text(`${item.quantity} ${item.unit}`, cols.qty, rowY, { width: 54 });
       doc.text(money(item.unitPriceKopecks ?? 0), cols.price, rowY, { width: 54 });
       doc.text(money(item.lineTotalKopecks ?? 0), cols.sum, rowY, { width: 60 });
       doc.y = Math.max(nameBottom, blockBottom) + 6;
-      doc.moveTo(left, doc.y - 2).lineTo(right, doc.y - 2).strokeColor('#F3F4F6').stroke();
+      doc
+        .moveTo(left, doc.y - 2)
+        .lineTo(right, doc.y - 2)
+        .strokeColor('#F3F4F6')
+        .stroke();
     });
 
     // --- Итог ---
@@ -127,12 +144,18 @@ export class InvoicePdfService {
     const totalY = doc.y;
     doc.font(FONT_B).fontSize(12).fillColor(ACCENT);
     doc.text('Итого по подобранным позициям:', left, totalY, { width: width - 120 });
-    doc.fillColor(LIME).text(money(pricedTotal), cols.sum - 60, totalY, { width: 120, align: 'right' });
+    doc
+      .fillColor(LIME)
+      .text(money(pricedTotal), cols.sum - 60, totalY, { width: 120, align: 'right' });
 
     // --- Неподобранные позиции ---
     if (pending.length > 0) {
       doc.moveDown(1);
-      doc.fillColor('#B45309').font(FONT_B).fontSize(10).text('Ожидают подбора (не включены в сумму):');
+      doc
+        .fillColor('#B45309')
+        .font(FONT_B)
+        .fontSize(10)
+        .text('Ожидают подбора (не включены в сумму):');
       doc.font(FONT).fontSize(9).fillColor(MUTED);
       pending.forEach((item) => {
         doc.text(`• ${item.clientName} — ${item.quantity} ${item.unit} (цена уточняется)`);

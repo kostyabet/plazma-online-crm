@@ -21,10 +21,7 @@ export class OrdersController {
 
   /** Demo: сменить статус обработки и/или оплаты. */
   @Patch(':number/status')
-  updateStatus(
-    @Param('number') number: string,
-    @Body() dto: UpdateStatusDto,
-  ): Promise<Order> {
+  updateStatus(@Param('number') number: string, @Body() dto: UpdateStatusDto): Promise<Order> {
     return this.ordersService.updateStatus(number, dto);
   }
 }

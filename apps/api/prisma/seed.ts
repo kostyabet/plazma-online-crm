@@ -18,8 +18,7 @@ import {
 
 const prisma = new PrismaClient();
 
-const MATERIALS_DIR =
-  process.env.MATERIALS_DIR ?? join(__dirname, '..', '..', '..', 'materials');
+const MATERIALS_DIR = process.env.MATERIALS_DIR ?? join(__dirname, '..', '..', '..', 'materials');
 
 interface RawItem {
   id: number;
@@ -125,9 +124,7 @@ async function main() {
   await prisma.order.deleteMany();
 
   // --- Главная заявка №853933 из учебных материалов ---
-  const raw = JSON.parse(
-    readFileSync(join(MATERIALS_DIR, 'order.json'), 'utf-8'),
-  ) as RawOrder;
+  const raw = JSON.parse(readFileSync(join(MATERIALS_DIR, 'order.json'), 'utf-8')) as RawOrder;
 
   const mainItems: ItemInput[] = raw.items.map((it) => ({
     position: it.id,
@@ -154,9 +151,17 @@ async function main() {
     items: mainItems,
     events: [
       { type: 'created', title: 'Заявка получена и принята в обработку', createdAt: hoursAgo(52) },
-      { type: 'sourcing', title: 'Менеджер начал подбор товаров поставщиков', createdAt: hoursAgo(40) },
+      {
+        type: 'sourcing',
+        title: 'Менеджер начал подбор товаров поставщиков',
+        createdAt: hoursAgo(40),
+      },
       { type: 'matched', title: 'Подобрано 9 из 10 позиций', createdAt: hoursAgo(8) },
-      { type: 'offer', title: 'Предложение подготовлено, счёт доступен для скачивания', createdAt: hoursAgo(6) },
+      {
+        type: 'offer',
+        title: 'Предложение подготовлено, счёт доступен для скачивания',
+        createdAt: hoursAgo(6),
+      },
     ],
     notifications: [
       {
@@ -225,7 +230,11 @@ async function main() {
     ],
     events: [
       { type: 'created', title: 'Заявка получена и принята в обработку', createdAt: hoursAgo(5) },
-      { type: 'sourcing', title: 'Менеджер начал подбор товаров поставщиков', createdAt: hoursAgo(3) },
+      {
+        type: 'sourcing',
+        title: 'Менеджер начал подбор товаров поставщиков',
+        createdAt: hoursAgo(3),
+      },
     ],
     notifications: [
       {
@@ -290,9 +299,17 @@ async function main() {
     ],
     events: [
       { type: 'created', title: 'Заявка получена и принята в обработку', createdAt: hoursAgo(120) },
-      { type: 'sourcing', title: 'Менеджер начал подбор товаров поставщиков', createdAt: hoursAgo(110) },
+      {
+        type: 'sourcing',
+        title: 'Менеджер начал подбор товаров поставщиков',
+        createdAt: hoursAgo(110),
+      },
       { type: 'offer', title: 'Предложение подготовлено, счёт выставлен', createdAt: hoursAgo(90) },
-      { type: 'ready', title: 'Все позиции подобраны — заявка готова к оплате', createdAt: hoursAgo(88) },
+      {
+        type: 'ready',
+        title: 'Все позиции подобраны — заявка готова к оплате',
+        createdAt: hoursAgo(88),
+      },
       { type: 'paid', title: 'Оплата получена, заказ передан в отгрузку', createdAt: hoursAgo(20) },
     ],
     notifications: [
@@ -348,8 +365,16 @@ async function main() {
     ],
     events: [
       { type: 'created', title: 'Заявка получена и принята в обработку', createdAt: hoursAgo(30) },
-      { type: 'sourcing', title: 'Менеджер начал подбор товаров поставщиков', createdAt: hoursAgo(26) },
-      { type: 'clarification', title: 'Требуется уточнение по позиции «Клапан обратный DN110»', createdAt: hoursAgo(4) },
+      {
+        type: 'sourcing',
+        title: 'Менеджер начал подбор товаров поставщиков',
+        createdAt: hoursAgo(26),
+      },
+      {
+        type: 'clarification',
+        title: 'Требуется уточнение по позиции «Клапан обратный DN110»',
+        createdAt: hoursAgo(4),
+      },
     ],
     notifications: [
       {
@@ -362,13 +387,12 @@ async function main() {
   });
 
   const count = await prisma.order.count();
-  // eslint-disable-next-line no-console
+
   console.log(`Seed завершён: создано заявок — ${count}`);
 }
 
 main()
   .catch((e) => {
-    // eslint-disable-next-line no-console
     console.error(e);
     process.exit(1);
   })

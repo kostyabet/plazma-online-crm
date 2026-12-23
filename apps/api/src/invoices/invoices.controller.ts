@@ -12,10 +12,7 @@ export class InvoicesController {
 
   /** Генерирует и отдаёт PDF-счёт как attachment. */
   @Get()
-  async download(
-    @Param('number') number: string,
-    @Res() res: Response,
-  ): Promise<void> {
+  async download(@Param('number') number: string, @Res() res: Response): Promise<void> {
     const order = await this.ordersService.getEntityByNumber(number);
     const filename = `invoice-${number}.pdf`;
 
