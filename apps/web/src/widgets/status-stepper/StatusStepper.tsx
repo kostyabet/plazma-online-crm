@@ -6,7 +6,7 @@ import {
   type ProcessingStatus,
 } from '@plazma/shared';
 import { PaymentBadge } from '@/entities/order';
-import { AlertIcon, Card, CardHeader, CardTitle, CheckIcon } from '@/shared/ui';
+import { Card, CardHeader, CardTitle, CheckIcon } from '@/shared/ui';
 import { cn } from '@/shared/lib/cn';
 
 type StepState = 'passed' | 'current' | 'upcoming';
@@ -95,13 +95,6 @@ export function StatusStepper({
             );
           })}
         </ol>
-
-        {onHold && (
-          <div className="mt-4 flex items-center gap-2.5 rounded-2xl border border-warning/40 bg-warning/10 px-4 py-3">
-            <AlertIcon width={18} height={18} className="shrink-0 text-warning" />
-            <p className="text-sm font-medium text-fg">{t('stepper.sideNote')}</p>
-          </div>
-        )}
 
         <p className="mt-4 text-xs text-muted">{t('stepper.paymentTrack')}</p>
       </div>
