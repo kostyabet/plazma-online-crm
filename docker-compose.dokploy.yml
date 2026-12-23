@@ -1,12 +1,13 @@
 # Compose для деплоя в Dokploy (Traefik + Let's Encrypt).
 #
-# Отличия от корневого docker-compose.yml:
-#   - порты наружу НЕ публикуются (маршрутизацию и TLS делает Traefik Dokploy);
-#   - только сервис `web` выставлен наружу и привязан к домену через labels;
-#   - `web` подключён к внешней сети `dokploy-network`, чтобы его видел Traefik;
-#   - внутри стека web → api → db общаются по именам сервисов (как локально).
+# Маршрутизацию и TLS делает Traefik Dokploy (порты наружу не публикуем):
+#   - `/`     → web (SPA, nginx), router plazma-web   (priority 1)
+#   - `/api`  → api (NestJS)      , router plazma-api  (priority 100)
+# Оба сервиса в сети `dokploy-network`, чтобы их видел Traefik. Traefik сам следит за
+# актуальными IP контейнеров — поэтому нет проблемы «устаревший upstream», как при
+# проксировании через nginx. db — только внутри стека.
 #
-# Домен меняется в одном месте — в labels сервиса `web`.
+# Домен меняется в двух Host(...) ниже (у web и у api).
 services:
   db:
     image: postgres:16-alpine
@@ -33,10 +34,24 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-buyer_cabinet}?schema=public
       PORT: 3000
       SEED_ON_START: ${SEED_ON_START:-true}
-      # CORS не нужен: браузер ходит на тот же origin (web), а web проксирует /api на api.
     depends_on:
       db:
         condition: service_healthy
+    # api сам маршрутизируется Traefik по тому же домену, но с префиксом /api
+    # (priority выше, чем у web, чтобы /api уходил именно сюда, а не на SPA).
+    # Так Traefik всегда знает актуальный IP контейнера — никакого кеша DNS, как в nginx.
+    networks:
+      - default
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+      - traefik.http.routers.plazma-api.rule=Host(`plazma-online-crm.betenya.dev`) && PathPrefix(`/api`)
+      - traefik.http.routers.plazma-api.entrypoints=websecure
+      - traefik.http.routers.plazma-api.tls=true
+      - traefik.http.routers.plazma-api.tls.certresolver=letsencrypt
+      - traefik.http.routers.plazma-api.priority=100
+      - traefik.http.services.plazma-api.loadbalancer.server.port=3000
 
   web:
     build:
@@ -45,9 +60,8 @@ services:
     restart: unless-stopped
     depends_on:
       - api
-    # web подключён к внешней сети Traefik (dokploy-network) и сам объявляет роутер —
-    # домен НЕ нужно добавлять в UI Dokploy (иначе будет два роутера на один Host).
-    # Меняете домен → правите Host(...) ниже.
+    # web отдаёт SPA по корню домена. /api перехватывает роутер api выше (priority 100).
+    # Домен НЕ добавляйте в UI Dokploy — роутеры заданы тут (иначе дубль на один Host).
     networks:
       - default
       - dokploy-network
@@ -58,6 +72,7 @@ services:
       - traefik.http.routers.plazma-web.entrypoints=websecure
       - traefik.http.routers.plazma-web.tls=true
       - traefik.http.routers.plazma-web.tls.certresolver=letsencrypt
+      - traefik.http.routers.plazma-web.priority=1
       - traefik.http.services.plazma-web.loadbalancer.server.port=80
 
 networks:
