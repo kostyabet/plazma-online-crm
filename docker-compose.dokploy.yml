@@ -45,13 +45,20 @@ services:
     restart: unless-stopped
     depends_on:
       - api
-    # web подключён к внешней сети Traefik, чтобы Dokploy мог направить на него домен.
-    # Сам домен и сертификат добавляются в UI Dokploy: сервис web → вкладка Domains
-    # (Host = ваш домен, Port = 80, HTTPS = Let's Encrypt). Dokploy сам допишет Traefik-labels —
-    # поэтому здесь их нет (чтобы не дублировать роутер).
+    # web подключён к внешней сети Traefik (dokploy-network) и сам объявляет роутер —
+    # домен НЕ нужно добавлять в UI Dokploy (иначе будет два роутера на один Host).
+    # Меняете домен → правите Host(...) ниже.
     networks:
       - default
       - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+      - traefik.http.routers.plazma-web.rule=Host(`plazma-online-crm.betenya.dev`)
+      - traefik.http.routers.plazma-web.entrypoints=websecure
+      - traefik.http.routers.plazma-web.tls=true
+      - traefik.http.routers.plazma-web.tls.certresolver=letsencrypt
+      - traefik.http.services.plazma-web.loadbalancer.server.port=80
 
 networks:
   dokploy-network:
