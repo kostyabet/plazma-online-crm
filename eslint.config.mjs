@@ -47,6 +47,14 @@ export default tseslint.config(
     },
   },
 
+  // Node-скрипты монорепы.
+  {
+    files: ['scripts/**/*.{js,mjs}'],
+    languageOptions: {
+      globals: { ...globals.node },
+    },
+  },
+
   // Фронтенд — браузер + React hooks.
   {
     files: ['apps/web/**/*.{ts,tsx}'],
