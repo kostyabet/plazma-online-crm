@@ -19,7 +19,6 @@ export function NotificationsLog({ items }: { items: Notification[] }) {
     <Card className="flex flex-col">
       <CardHeader className="pb-3">
         <CardTitle>{t('notifications.title')}</CardTitle>
-        <p className="mt-0.5 text-xs text-muted">{t('notifications.subtitle')}</p>
       </CardHeader>
       <div className="flex min-h-0 flex-1 flex-col px-5 pb-5 sm:px-6 sm:pb-6">
         {sorted.length === 0 ? (
