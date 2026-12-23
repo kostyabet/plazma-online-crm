@@ -135,6 +135,20 @@ describe('OrdersService (мок Prisma)', () => {
       expect(prisma.order.update).not.toHaveBeenCalled();
     });
 
+    it('с force:true пропускает валидацию перехода и всё равно обновляет', async () => {
+      prisma.order.findUnique
+        .mockResolvedValueOnce(makeOrderEntity())
+        .mockResolvedValueOnce(makeOrderEntity({ processingStatus: 'received' }));
+      prisma.order.update.mockResolvedValue(makeOrderEntity());
+
+      // offer_ready → received обычно запрещён, но force пропускает проверку.
+      const dto: UpdateStatusDto = { processingStatus: 'received', force: true };
+      const result = await service.updateStatus('853933', dto);
+
+      expect(prisma.order.update).toHaveBeenCalledTimes(1);
+      expect(result.processingStatus).toBe('received');
+    });
+
     it('бросает BadRequestException, если не указан ни один статус', async () => {
       prisma.order.findUnique.mockResolvedValue(makeOrderEntity());
 
