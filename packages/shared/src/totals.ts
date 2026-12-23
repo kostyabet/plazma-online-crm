@@ -1,4 +1,4 @@
-import type { OrderItem, OrderTotals } from './types.js';
+import type { OrderItem, OrderTotals } from './types';
 
 /**
  * Считает агрегаты по позициям заявки.
