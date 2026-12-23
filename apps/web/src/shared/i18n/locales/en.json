@@ -1,0 +1,125 @@
+{
+  "brand": "Buyer Cabinet",
+  "common": {
+    "order": "Order",
+    "orderNumber": "Order #{{number}}",
+    "loading": "Loading…",
+    "trainingData": "Training data",
+    "trainingInvoice": "Training invoice, not for payment",
+    "updated": "Updated",
+    "pcs": "pcs"
+  },
+  "notFound": {
+    "title": "Order not found",
+    "text": "Check the link or order number. The order may have been removed.",
+    "back": "Go to demo order"
+  },
+  "header": {
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "language": "Language"
+  },
+  "payer": {
+    "title": "Payer",
+    "inn": "INN",
+    "kpp": "KPP",
+    "address": "Address",
+    "email": "E-mail"
+  },
+  "processing": {
+    "label": "Processing status",
+    "received": "Received",
+    "sourcing": "Sourcing items",
+    "offer_ready": "Offer prepared",
+    "ready_to_pay": "Ready to pay",
+    "awaiting_clarification": "Awaiting clarification"
+  },
+  "processingShort": {
+    "received": "Received",
+    "sourcing": "Sourcing",
+    "offer_ready": "Offer",
+    "ready_to_pay": "Ready to pay"
+  },
+  "payment": {
+    "label": "Payment",
+    "unpaid": "Unpaid",
+    "partially_paid": "Partially paid",
+    "paid": "Paid"
+  },
+  "cta": {
+    "sourcing": "We are sourcing items — please wait for the prepared offer.",
+    "offer_ready": "The offer is ready. You can download the invoice; we'll follow up on the pending item.",
+    "ready_to_pay": "All items are matched. Download the invoice and pay the order.",
+    "ready_to_pay_paid": "The order is paid and handed over for shipping.",
+    "awaiting_clarification": "Your decision is required — see the note below.",
+    "received": "Order received. We'll start sourcing shortly."
+  },
+  "stepper": {
+    "title": "Order processing stages",
+    "passed": "Done",
+    "current": "Now",
+    "upcoming": "Next",
+    "sideNote": "On hold: waiting for your decision",
+    "paymentTrack": "Payment is tracked separately"
+  },
+  "items": {
+    "title": "Line items",
+    "subtitle": "{{priced}} of {{total}} matched",
+    "yourPosition": "Your item",
+    "supplierMatch": "Supplier match",
+    "qty": "Qty",
+    "unitPrice": "Unit price",
+    "lineTotal": "Total",
+    "shipping": "Shipping ETA",
+    "sku": "SKU",
+    "position": "#"
+  },
+  "pending": {
+    "badge": "Awaiting match",
+    "priceTbd": "Price pending",
+    "explain": "We are sourcing this item from suppliers. Price and ETA will follow — it is not included in the current total.",
+    "notInTotal": "Not in total"
+  },
+  "totals": {
+    "title": "Order total",
+    "subtotal": "Subtotal for matched items",
+    "preliminary": "preliminary",
+    "pendingLine": "Awaiting match: {{count}} item(s) — not included in the total",
+    "note": "The total is preliminary and may change once the remaining items are matched and the invoice is confirmed.",
+    "pricedCount": "Matched items"
+  },
+  "invoice": {
+    "title": "Invoice",
+    "number": "Invoice #{{number}}",
+    "download": "Download invoice (PDF)",
+    "downloading": "Preparing PDF…",
+    "unavailable": "The invoice will be available once the offer is prepared.",
+    "hint": "The PDF is generated from the order data."
+  },
+  "timeline": {
+    "title": "Order history",
+    "empty": "No events yet."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "subtitle": "What we sent you",
+    "channelEmail": "E-mail",
+    "channelSms": "SMS",
+    "empty": "No notifications yet."
+  },
+  "demo": {
+    "title": "Demo mode",
+    "subtitle": "Reviewer panel: switch orders and statuses to see how the UI changes. It is not part of the real cabinet.",
+    "selectOrder": "Demo order",
+    "processing": "Processing status",
+    "payment": "Payment",
+    "collapse": "Collapse",
+    "expand": "Open demo panel",
+    "updating": "Updating…"
+  },
+  "note": {
+    "title": "Order note"
+  }
+}
