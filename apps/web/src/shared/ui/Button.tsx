@@ -1,7 +1,7 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { cn } from '@/shared/lib/cn';
 
-type Variant = 'primary' | 'secondary' | 'ghost';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type Size = 'sm' | 'md';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -13,6 +13,7 @@ const variants: Record<Variant, string> = {
   primary: 'bg-accent text-accent-fg hover:brightness-95 disabled:opacity-50 font-semibold',
   secondary: 'bg-surface-2 text-fg border border-border hover:bg-surface disabled:opacity-50',
   ghost: 'text-fg hover:bg-surface-2 disabled:opacity-40',
+  danger: 'bg-danger text-white hover:brightness-95 disabled:opacity-50 font-semibold',
 };
 
 const sizes: Record<Size, string> = {

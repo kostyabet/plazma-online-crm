@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Order } from '@plazma/shared';
-import { orderApi, orderKeys, type UpdateStatusPayload } from './orderApi';
+import { orderApi, orderKeys, type CreateOrderPayload, type UpdateStatusPayload } from './orderApi';
 
 export function useOrder(number: string) {
   return useQuery({
@@ -24,6 +24,26 @@ export function useUpdateStatus(number: string) {
       qc.setQueryData(orderKeys.detail(number), order);
       void qc.invalidateQueries({ queryKey: orderKeys.all });
       void qc.invalidateQueries({ queryKey: orderKeys.detail(number) });
+    },
+  });
+}
+
+export function useCreateOrder() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: CreateOrderPayload) => orderApi.create(payload),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: orderKeys.all });
+    },
+  });
+}
+
+export function useDeleteOrder() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (number: string) => orderApi.remove(number),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: orderKeys.all });
     },
   });
 }
