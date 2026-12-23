@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  quality:
+    name: Lint, format, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build shared (needed for web type-check)
+        run: pnpm --filter @plazma/shared build
+      - name: Prettier check
+        run: pnpm format:check
+      - name: ESLint
+        run: pnpm lint
+      - name: Build web + api
+        run: pnpm --filter web build && pnpm --filter api build
+
+  test:
+    name: Tests (api unit/e2e + web e2e)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: buyer_cabinet
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/buyer_cabinet?schema=public
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build shared
+        run: pnpm --filter @plazma/shared build
+
+      - name: Prisma generate + migrate + seed
+        run: |
+          pnpm --filter api exec prisma generate
+          pnpm --filter api exec prisma migrate deploy
+          pnpm --filter api db:seed
+
+      - name: API unit tests
+        run: pnpm --filter api test
+      - name: API e2e tests
+        run: pnpm --filter api test:e2e
+
+      - name: Build API and start it (for web e2e)
+        run: |
+          pnpm --filter api build
+          node apps/api/dist/main.js &
+          npx wait-on http://localhost:3000/api/health -t 30000
+
+      - name: Build web
+        run: pnpm --filter web build
+      - name: Install Playwright browser
+        run: pnpm --filter web exec playwright install --with-deps chromium
+      - name: Web e2e (Playwright)
+        run: pnpm --filter web e2e
