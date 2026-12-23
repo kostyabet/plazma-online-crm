@@ -248,6 +248,9 @@ pnpm --filter web e2e         # Playwright (нужен запущенный api)
   - `GET /orders/:number/invoice` — генерация и отдача PDF-счёта.
   - `GET /health` — health-check.
   - Валидация входных данных — `class-validator` + глобальный `ValidationPipe`.
+- **Документация API (Swagger / OpenAPI).** Интерактивный Swagger UI — `GET /api/docs`, спецификация
+  OpenAPI 3.0 — `GET /api/docs-json` (её можно открыть и в Redoc). Описаны все эндпоинты, параметры и
+  тело запроса смены статуса.
 - **Итог считается на бэкенде** (`computeTotals`) и отдаётся клиенту готовым — фронт не пересчитывает
   суммы и не может «потерять» ожидающую позицию.
 
