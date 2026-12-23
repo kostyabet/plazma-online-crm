@@ -1,0 +1,65 @@
+# Compose для деплоя в Dokploy (Traefik + Let's Encrypt).
+#
+# Отличия от корневого docker-compose.yml:
+#   - порты наружу НЕ публикуются (маршрутизацию и TLS делает Traefik Dokploy);
+#   - только сервис `web` выставлен наружу и привязан к домену через labels;
+#   - `web` подключён к внешней сети `dokploy-network`, чтобы его видел Traefik;
+#   - внутри стека web → api → db общаются по именам сервисов (как локально).
+#
+# Домен меняется в одном месте — в labels сервиса `web`.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-buyer_cabinet}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-buyer_cabinet}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-buyer_cabinet}?schema=public
+      PORT: 3000
+      SEED_ON_START: ${SEED_ON_START:-true}
+      # CORS не нужен: браузер ходит на тот же origin (web), а web проксирует /api на api.
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - api
+    networks:
+      - default
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+      # ВАЖНО: поменяйте домен здесь, если он другой.
+      - traefik.http.routers.plazma-web.rule=Host(`plazma-online-crm.betenya.dev`)
+      - traefik.http.routers.plazma-web.entrypoints=websecure
+      - traefik.http.routers.plazma-web.tls.certresolver=letsencrypt
+      - traefik.http.services.plazma-web.loadbalancer.server.port=80
+
+networks:
+  dokploy-network:
+    external: true
+
+volumes:
+  pgdata:
