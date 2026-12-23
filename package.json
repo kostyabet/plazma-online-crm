@@ -1,6 +1,6 @@
 {
   "name": "plazma-online",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "description": "Кабинет покупателя — монорепа (React web + NestJS API)",
   "packageManager": "pnpm@12.15.0",
