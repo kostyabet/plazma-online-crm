@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { OrderItem } from '@plazma/shared';
 import { Badge, Dialog, ImageIcon } from '@/shared/ui';
@@ -14,11 +15,20 @@ export function ItemDetailDialog({
 }) {
   const { t } = useTranslation();
   const { money } = useFormat();
-  const pending = item?.status === 'pending';
+
+  // Удерживаем последнюю позицию на время анимации закрытия, чтобы модалка
+  // не «опустошалась» (контент не исчезал раньше оболочки).
+  const [shown, setShown] = useState<OrderItem | null>(item);
+  useEffect(() => {
+    if (item) setShown(item);
+  }, [item]);
+
+  const data = item ?? shown;
+  const pending = data?.status === 'pending';
 
   return (
     <Dialog open={item != null} onClose={onClose} title={t('items.detailTitle')}>
-      {item && (
+      {data && (
         <div className="space-y-5">
           {/* Место под фото товара — пока плейсхолдер (статики нет) */}
           <div className="flex aspect-[16/9] w-full items-center justify-center rounded-2xl border border-dashed border-border bg-surface-2/60">
@@ -32,7 +42,7 @@ export function ItemDetailDialog({
             <p className="text-xs font-medium uppercase tracking-wide text-muted">
               {t('items.yourPosition')}
             </p>
-            <p className="mt-0.5 text-balance text-base font-semibold">{item.clientName}</p>
+            <p className="mt-0.5 text-balance text-base font-semibold">{data.clientName}</p>
           </div>
 
           <div>
@@ -48,11 +58,11 @@ export function ItemDetailDialog({
               </div>
             ) : (
               <p className="mt-0.5 text-balance text-sm">
-                {item.supplierName}
-                {item.supplierSku && (
+                {data.supplierName}
+                {data.supplierSku && (
                   <span className="text-muted">
                     {' '}
-                    · {t('items.sku')} {item.supplierSku}
+                    · {t('items.sku')} {data.supplierSku}
                   </span>
                 )}
               </p>
@@ -60,24 +70,24 @@ export function ItemDetailDialog({
           </div>
 
           <dl className="grid grid-cols-2 gap-3">
-            <Stat label={t('items.qty')} value={`${item.quantity} ${item.unit}`} />
+            <Stat label={t('items.qty')} value={`${data.quantity} ${data.unit}`} />
             <Stat
               label={t('items.unitPrice')}
               value={
-                pending || item.unitPriceKopecks == null
+                pending || data.unitPriceKopecks == null
                   ? t('pending.priceTbd')
-                  : money(item.unitPriceKopecks, currency)
+                  : money(data.unitPriceKopecks, currency)
               }
             />
             <Stat
               label={t('items.lineTotal')}
               value={
-                pending || item.lineTotalKopecks == null
+                pending || data.lineTotalKopecks == null
                   ? t('pending.notInTotal')
-                  : money(item.lineTotalKopecks, currency)
+                  : money(data.lineTotalKopecks, currency)
               }
             />
-            <Stat label={t('items.shipping')} value={item.shippingEta ?? '—'} />
+            <Stat label={t('items.shipping')} value={data.shippingEta ?? '—'} />
           </dl>
         </div>
       )}
