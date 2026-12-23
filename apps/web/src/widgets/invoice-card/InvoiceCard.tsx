@@ -9,27 +9,26 @@ export function InvoiceCard({ order }: { order: Order }) {
   const available = order.invoice != null && isInvoiceAvailable(order.processingStatus);
 
   return (
-    <Card className="p-5 sm:p-6">
-      <div className="flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface-2 text-muted">
-          <DocIcon width={22} height={22} />
+    <Card className="flex flex-col p-5 sm:p-6">
+      <div className="flex items-center gap-3">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent-fg dark:text-accent">
+          <DocIcon width={24} height={24} />
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="text-sm font-semibold">{t('invoice.title')}</h2>
-          {order.invoice ? (
-            <p className="text-xs text-muted">
-              {t('invoice.number', { number: order.invoice.number })}
-            </p>
-          ) : (
-            <p className="text-xs text-muted">{t('invoice.unavailable')}</p>
-          )}
-          <Badge tone="warning" className="mt-2">
-            {t('common.trainingInvoice')}
-          </Badge>
+          <h2 className="text-base font-semibold tracking-tight">{t('invoice.title')}</h2>
+          <p className="truncate text-sm text-muted">
+            {order.invoice
+              ? t('invoice.number', { number: order.invoice.number })
+              : t('invoice.unavailable')}
+          </p>
         </div>
       </div>
 
       <div className="mt-4">
+        <Badge tone="warning">{t('common.trainingInvoice')}</Badge>
+      </div>
+
+      <div className="mt-auto pt-5">
         <DownloadInvoiceButton orderNumber={order.number} disabled={!available} />
         <p className="mt-2 text-xs text-muted">
           {available ? t('invoice.hint') : t('invoice.unavailable')}

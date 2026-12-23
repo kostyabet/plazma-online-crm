@@ -37,42 +37,59 @@ export function StatusStepper({
       </CardHeader>
 
       <div className="px-5 pb-5 sm:px-6 sm:pb-6">
-        {/* Степпер: горизонтальный на десктопе, вертикальный на мобиле */}
-        <ol className="flex flex-col gap-0 sm:flex-row sm:gap-0">
+        {/* Десктоп: горизонтально — точка сверху, подпись строго под ней */}
+        <ol className="hidden sm:flex">
           {PROCESSING_FLOW.map((step, i) => {
             const state = stateOf(i);
             const isLast = i === PROCESSING_FLOW.length - 1;
             return (
-              <li key={step} className="flex flex-1 sm:flex-col">
-                {/* Мобайл: строка с кружком и линией слева */}
-                <div className="flex items-start gap-3 sm:w-full sm:flex-col sm:items-center sm:gap-0">
-                  <div className="flex flex-col items-center sm:w-full sm:flex-row">
-                    <StepDot state={state} index={i} />
-                    {!isLast && (
-                      <span
-                        className={cn(
-                          'my-1 w-px flex-1 sm:my-0 sm:h-px sm:w-full',
-                          state === 'passed' ? 'bg-accent' : 'bg-border',
-                        )}
-                        aria-hidden
-                      />
+              <li key={step} className="relative flex flex-1 flex-col items-center text-center">
+                {!isLast && (
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'absolute left-1/2 top-4 -z-0 h-0.5 w-full -translate-y-1/2',
+                      state === 'passed' ? 'bg-accent' : 'bg-border',
                     )}
-                  </div>
-                  <div className="pb-6 sm:pb-0 sm:pt-2 sm:text-center">
-                    <p
+                  />
+                )}
+                <StepDot state={state} index={i} />
+                <StepLabel
+                  state={state}
+                  title={t(`processingShort.${step}`)}
+                  nowLabel={t('stepper.current')}
+                />
+              </li>
+            );
+          })}
+        </ol>
+
+        {/* Мобайл: вертикально — точка слева, подпись справа от неё */}
+        <ol className="flex flex-col sm:hidden">
+          {PROCESSING_FLOW.map((step, i) => {
+            const state = stateOf(i);
+            const isLast = i === PROCESSING_FLOW.length - 1;
+            return (
+              <li key={step} className="flex gap-3">
+                <div className="flex flex-col items-center">
+                  <StepDot state={state} index={i} />
+                  {!isLast && (
+                    <span
+                      aria-hidden
                       className={cn(
-                        'text-sm font-medium',
-                        state === 'upcoming' ? 'text-muted' : 'text-fg',
+                        'my-1 w-0.5 flex-1',
+                        state === 'passed' ? 'bg-accent' : 'bg-border',
                       )}
-                    >
-                      {t(`processingShort.${step}`)}
-                    </p>
-                    {state === 'current' && (
-                      <p className="text-xs text-accent-fg/70 dark:text-accent">
-                        {t('stepper.current')}
-                      </p>
-                    )}
-                  </div>
+                    />
+                  )}
+                </div>
+                <div className="pb-5 pt-1">
+                  <StepLabel
+                    state={state}
+                    title={t(`processingShort.${step}`)}
+                    nowLabel={t('stepper.current')}
+                    align="left"
+                  />
                 </div>
               </li>
             );
@@ -80,7 +97,7 @@ export function StatusStepper({
         </ol>
 
         {onHold && (
-          <div className="mt-2 flex items-center gap-2.5 rounded-2xl border border-warning/40 bg-warning/10 px-4 py-3">
+          <div className="mt-4 flex items-center gap-2.5 rounded-2xl border border-warning/40 bg-warning/10 px-4 py-3">
             <AlertIcon width={18} height={18} className="shrink-0 text-warning" />
             <p className="text-sm font-medium text-fg">{t('stepper.sideNote')}</p>
           </div>
@@ -96,7 +113,7 @@ function StepDot({ state, index }: { state: StepState; index: number }) {
   return (
     <span
       className={cn(
-        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold transition-colors',
+        'relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold transition-colors',
         state === 'passed' && 'border-accent bg-accent text-accent-fg',
         state === 'current' && 'border-accent bg-accent/15 text-fg ring-4 ring-accent/20',
         state === 'upcoming' && 'border-border bg-surface text-muted',
@@ -104,5 +121,28 @@ function StepDot({ state, index }: { state: StepState; index: number }) {
     >
       {state === 'passed' ? <CheckIcon width={16} height={16} /> : index + 1}
     </span>
+  );
+}
+
+function StepLabel({
+  state,
+  title,
+  nowLabel,
+  align = 'center',
+}: {
+  state: StepState;
+  title: string;
+  nowLabel: string;
+  align?: 'center' | 'left';
+}) {
+  return (
+    <div className={cn('mt-2 sm:px-1', align === 'left' && 'mt-0')}>
+      <p className={cn('text-sm font-medium', state === 'upcoming' ? 'text-muted' : 'text-fg')}>
+        {title}
+      </p>
+      {state === 'current' && (
+        <p className="text-xs font-medium text-accent-fg/70 dark:text-accent">{nowLabel}</p>
+      )}
+    </div>
   );
 }

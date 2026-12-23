@@ -10,16 +10,20 @@ export function TotalsPanel({ order }: { order: Order }) {
   const hasPending = totals.pendingCount > 0;
 
   return (
-    <Card className="p-5 sm:p-6">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex items-center gap-1.5">
-            <p className="text-sm text-muted">{t('totals.subtotal')}</p>
-            <Tooltip content={t('totals.note')}>
-              <InfoIcon width={15} height={15} className="text-muted" />
-            </Tooltip>
-          </div>
-          <p className="mt-1 text-3xl font-bold tracking-tight tabular-nums">
+    <Card className="flex flex-col p-5 sm:p-6">
+      {/* Подпись + иконка-подсказка вплотную (без space-between) */}
+      <div className="flex items-center gap-1.5">
+        <p className="text-sm text-muted">{t('totals.subtotal')}</p>
+        <Tooltip content={t('totals.note')}>
+          <span className="inline-flex text-muted transition-colors hover:text-fg">
+            <InfoIcon width={15} height={15} />
+          </span>
+        </Tooltip>
+      </div>
+
+      <div className="mt-2 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+        <div>
+          <p className="text-3xl font-bold tracking-tight tabular-nums">
             {money(totals.pricedKopecks, totals.currency)}
           </p>
           {hasPending && (
@@ -28,9 +32,9 @@ export function TotalsPanel({ order }: { order: Order }) {
             </p>
           )}
         </div>
-        <div className="shrink-0 rounded-2xl bg-surface-2 px-4 py-3 text-center">
-          <p className="text-2xl font-bold tabular-nums">{totals.pricedCount}</p>
-          <p className="text-xs text-muted">{t('totals.pricedCount')}</p>
+        <div className="rounded-2xl bg-surface-2 px-3.5 py-2 text-center">
+          <p className="text-xl font-bold tabular-nums">{totals.pricedCount}</p>
+          <p className="text-[11px] text-muted">{t('totals.pricedCount')}</p>
         </div>
       </div>
 

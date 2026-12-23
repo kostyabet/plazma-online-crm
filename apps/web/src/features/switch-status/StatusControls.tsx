@@ -69,7 +69,7 @@ export function StatusControls({ orderNumber, processing, payment }: Props) {
         current={processing}
         translate={(v) => t(`processing.${v}`)}
         disabled={busy}
-        onPick={(v) => mutation.mutate({ processingStatus: v })}
+        onPick={(v) => mutation.mutate({ processingStatus: v, force: true })}
       />
       <Segment<PaymentStatus>
         label={t('demo.payment')}
@@ -77,7 +77,7 @@ export function StatusControls({ orderNumber, processing, payment }: Props) {
         current={payment}
         translate={(v) => t(`payment.${v}`)}
         disabled={busy}
-        onPick={(v) => mutation.mutate({ paymentStatus: v })}
+        onPick={(v) => mutation.mutate({ paymentStatus: v, force: true })}
       />
     </div>
   );
