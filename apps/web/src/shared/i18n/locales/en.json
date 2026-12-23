@@ -134,7 +134,9 @@
     "subtitle": "What we sent you",
     "channelEmail": "E-mail",
     "channelSms": "SMS",
-    "empty": "No notifications yet."
+    "empty": "No notifications yet.",
+    "showAll": "Show all notifications ({{count}})",
+    "fullTitle": "Notifications"
   },
   "demo": {
     "title": "Demo mode",

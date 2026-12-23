@@ -48,7 +48,8 @@ export function StatusStepper({
                   <span
                     aria-hidden
                     className={cn(
-                      'absolute left-1/2 top-4 -z-0 h-0.5 w-full -translate-y-1/2',
+                      // Линия заполняет только промежуток между точками (не заходит под кружки).
+                      'absolute top-4 h-0.5 w-[calc(100%-2rem)] -translate-y-1/2 left-[calc(50%+1rem)]',
                       state === 'passed' ? 'bg-accent' : 'bg-border',
                     )}
                   />
