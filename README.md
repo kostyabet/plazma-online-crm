@@ -208,6 +208,9 @@ Actions** и публикует в **GHCR**; Dokploy подтягивает их
 > Альтернатива: Dokploy умеет собирать образ прямо из репозитория по Dockerfile — тогда registry не
 > нужен, достаточно указать путь к `apps/api/Dockerfile` и `apps/web/Dockerfile` (context — корень репо).
 
+📘 **Подробная пошаговая инструкция** для Dokploy (Compose-деплой из Git, DNS/поддомен, HTTPS) —
+[`docs/DEPLOY.md`](docs/DEPLOY.md). Готовый конфиг — [`docker-compose.dokploy.yml`](docker-compose.dokploy.yml).
+
 ---
 
 ## Тесты
