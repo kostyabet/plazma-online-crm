@@ -94,6 +94,8 @@ export interface Order {
   processingStatus: ProcessingStatus;
   paymentStatus: PaymentStatus;
   currency: string;
+  /** Демо-заявка из seed (защищена от удаления). */
+  isSeed: boolean;
   note?: string | null;
   createdAt: string;
   updatedAt: string;
@@ -114,4 +116,6 @@ export interface OrderSummary {
   pricedCount: number;
   totalCount: number;
   currency: string;
+  /** Демо-заявка из seed (защищена от удаления). */
+  isSeed: boolean;
 }

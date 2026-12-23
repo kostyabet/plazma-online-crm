@@ -44,6 +44,8 @@ model Order {
   processingStatus ProcessingStatus @default(received)
   paymentStatus    PaymentStatus    @default(unpaid)
   currency         String           @default("RUB")
+  /// Демо-заявка из seed — защищена от удаления.
+  isSeed           Boolean          @default(false)
   note             String?
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt

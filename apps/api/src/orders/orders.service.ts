@@ -1,4 +1,9 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PaymentStatus, ProcessingStatus } from '@prisma/client';
 import { canTransition, type Order, type OrderSummary } from '@plazma/shared';
 import { PrismaService } from '../prisma/prisma.service';
@@ -120,7 +125,10 @@ export class OrdersService {
 
   /** Удаляет заявку по номеру (каскадно). 404, если не найдена. */
   async remove(number: string): Promise<void> {
-    await this.getEntityByNumber(number);
+    const order = await this.getEntityByNumber(number);
+    if (order.isSeed) {
+      throw new ForbiddenException('Демо-заявку из seed удалить нельзя');
+    }
     await this.prisma.order.delete({ where: { number } });
   }
 

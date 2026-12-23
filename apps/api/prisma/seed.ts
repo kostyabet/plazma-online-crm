@@ -87,6 +87,7 @@ async function createOrder(input: {
     data: {
       number: input.number,
       token: input.token,
+      isSeed: true,
       processingStatus: input.processingStatus,
       paymentStatus: input.paymentStatus,
       note: input.note,
