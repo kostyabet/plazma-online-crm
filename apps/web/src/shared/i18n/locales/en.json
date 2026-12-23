@@ -151,5 +151,11 @@
   },
   "note": {
     "title": "Order note"
+  },
+  "nav": {
+    "steps": "Stages",
+    "items": "Items",
+    "total": "Total",
+    "history": "History"
   }
 }

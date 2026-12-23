@@ -54,14 +54,16 @@ function OrderCard({ order, onDelete }: { order: OrderSummary; onDelete: () => v
 
   return (
     <Card className="group relative flex flex-col p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40">
-      <button
-        type="button"
-        onClick={onDelete}
-        aria-label={t('common.delete')}
-        className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full text-muted opacity-0 transition-all hover:bg-surface-2 hover:text-danger focus-visible:opacity-100 group-hover:opacity-100"
-      >
-        <TrashIcon width={16} height={16} />
-      </button>
+      {!order.isSeed && (
+        <button
+          type="button"
+          onClick={onDelete}
+          aria-label={t('common.delete')}
+          className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full text-muted opacity-0 transition-all hover:bg-surface-2 hover:text-danger focus-visible:opacity-100 group-hover:opacity-100"
+        >
+          <TrashIcon width={16} height={16} />
+        </button>
+      )}
 
       <Link to={`/orders/${order.number}`} className="flex min-h-0 flex-1 flex-col outline-none">
         <p className="text-xs font-medium uppercase tracking-wide text-muted">

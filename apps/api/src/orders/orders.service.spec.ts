@@ -25,6 +25,7 @@ function makeOrderEntity(overrides: Partial<OrderWithRelations> = {}): OrderWith
     processingStatus: 'offer_ready',
     paymentStatus: 'unpaid',
     currency: 'RUB',
+    isSeed: false,
     note: null,
     createdAt: NOW,
     updatedAt: NOW,

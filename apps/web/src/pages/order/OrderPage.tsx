@@ -11,6 +11,13 @@ import { NotificationsLog } from '@/widgets/notifications-log/NotificationsLog';
 import { NotFoundView } from '@/pages/not-found/NotFoundView';
 import { AlertIcon, Card, ChevronRightIcon, Skeleton } from '@/shared/ui';
 
+const SECTIONS = [
+  { id: 'order-steps', key: 'nav.steps' },
+  { id: 'order-items', key: 'nav.items' },
+  { id: 'order-totals', key: 'nav.total' },
+  { id: 'order-history', key: 'nav.history' },
+] as const;
+
 export function OrderPage() {
   const { t } = useTranslation();
   const params = useParams();
@@ -21,7 +28,7 @@ export function OrderPage() {
   if (isError || !order) return <NotFoundView />;
 
   return (
-    <div className="animate-fade-in space-y-5">
+    <div className="animate-fade-in">
       <Link
         to="/orders"
         className="inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-fg"
@@ -30,28 +37,57 @@ export function OrderPage() {
         {t('orders.allOrders')}
       </Link>
 
-      <OrderHeader order={order} />
-      <StatusStepper processing={order.processingStatus} payment={order.paymentStatus} />
-      <ItemsSection order={order} />
+      {/* Мобильная навигация по разделам (липкая под шапкой) */}
+      <nav className="sticky top-16 z-20 -mx-4 mt-3 overflow-x-auto border-y border-border bg-bg/90 px-4 py-2 backdrop-blur sm:hidden">
+        <div className="flex gap-2">
+          {SECTIONS.map((s) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              className="shrink-0 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:text-fg"
+            >
+              {t(s.key)}
+            </a>
+          ))}
+        </div>
+      </nav>
 
-      {order.note && (
-        <Card className="flex items-start gap-2.5 border-warning/40 bg-warning/[0.06] p-5">
-          <AlertIcon width={18} height={18} className="mt-0.5 shrink-0 text-warning" />
-          <div>
-            <p className="text-sm font-semibold">{t('note.title')}</p>
-            <p className="mt-0.5 text-balance text-sm text-muted">{order.note}</p>
-          </div>
-        </Card>
-      )}
+      <div className="mt-4 space-y-5 sm:mt-5">
+        <OrderHeader order={order} />
 
-      <div className="grid items-start gap-5 lg:grid-cols-2">
-        <TotalsPanel order={order} />
-        <InvoiceCard order={order} />
-      </div>
+        <section id="order-steps" className="scroll-mt-28 sm:scroll-mt-6">
+          <StatusStepper processing={order.processingStatus} payment={order.paymentStatus} />
+        </section>
 
-      <div className="grid gap-5 lg:grid-cols-2">
-        <Timeline events={order.events} order={order} />
-        <NotificationsLog items={order.notifications} />
+        <section id="order-items" className="scroll-mt-28 sm:scroll-mt-6">
+          <ItemsSection order={order} />
+        </section>
+
+        {order.note && (
+          <Card className="flex items-start gap-2.5 border-warning/40 bg-warning/[0.06] p-5">
+            <AlertIcon width={18} height={18} className="mt-0.5 shrink-0 text-warning" />
+            <div>
+              <p className="text-sm font-semibold">{t('note.title')}</p>
+              <p className="mt-0.5 text-balance text-sm text-muted">{order.note}</p>
+            </div>
+          </Card>
+        )}
+
+        <section
+          id="order-totals"
+          className="grid scroll-mt-28 items-start gap-5 sm:scroll-mt-6 lg:grid-cols-2"
+        >
+          <TotalsPanel order={order} />
+          <InvoiceCard order={order} />
+        </section>
+
+        <section
+          id="order-history"
+          className="grid scroll-mt-28 gap-5 sm:scroll-mt-6 lg:grid-cols-2"
+        >
+          <Timeline events={order.events} order={order} />
+          <NotificationsLog items={order.notifications} />
+        </section>
       </div>
     </div>
   );
