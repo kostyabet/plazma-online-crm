@@ -2,7 +2,9 @@
 // Деньги хранятся в копейках (Int) во избежание ошибок округления.
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  // native — для локальной разработки; musl-таргет — для alpine-образа в Docker.
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
 }
 
 datasource db {
